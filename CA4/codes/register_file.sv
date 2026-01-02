@@ -1,0 +1,13 @@
+`timescale 1ns/1ns
+module regfile(input clk,rst, regwrite, [4:0]A1, [4:0]A2,[4:0] A3,[31:0]WD3, output  [31:0]RD1, [31:0]RD2);
+
+    reg [31:0] registers [31:0];
+    assign RD1 = registers[A1];
+    assign RD2 = registers[A2];
+    always @(negedge clk , posedge rst) begin
+      if (rst) 
+        registers[0]<=32'd0;
+      if (regwrite)
+	      registers[A3] <= WD3;
+    end
+endmodule
